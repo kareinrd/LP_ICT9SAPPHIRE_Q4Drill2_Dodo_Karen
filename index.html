@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Drill 1</title>
+
+<style>
+     
+     
+        .card {
+            background-color: #373434;
+            padding: 50px;
+            border-radius: 15px;
+            width: 350px;
+
+        }
+
+        .center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+
+        h2 { color: #ffcc00; margin-top: 0; }
+
+        .note { font-size: 12px; color: #fffbfb; margin-bottom: 20px; }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 20px 0;
+            border-radius: 5px;
+            border: none;
+            display: block;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #ffcc00;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        label {
+            color: white;
+        }
+
+        #result { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body class="center">
+    
+    
+    <div class="card">
+    <h2>Heat Index Checker</h2>
+    
+    <div class="note">
+        Input temp (°C) and humidity (%) to see the status.
+    </div>
+
+  
+    <label>Degree in °C</label>
+    <input type="number" id="temp" placeholder="Input Degree Value">
+
+    <label>Humidity in %</label>
+    <input type="number" id="humidity" placeholder="Input Percentage Value">
+ 
+    <button onclick="calculateHeatIndex()">Check</button>
+
+    <div id="result"></div>
+</div>
+
+
+
+<script>
+    function calculateHeatIndex() {
+    const temp = parseFloat(document.getElementById('temp').value);
+    const humidity = parseFloat(document.getElementById('humidity').value);
+    const resultDiv = document.getElementById('result');
+
+    if (isNaN(temp) || isNaN(humidity)) {
+        alert("Please enter valid numbers for both fields.");
+        return;
+    }
+
+    const heatIndex = temp + (0.55 - 0.55 * (humidity / 100)) * (temp - 14.5);
+    
+    let status = "";
+
+
+    switch (true) {
+        case (heatIndex <= 27):
+            status = "Comfortable / Cool";
+            break;
+        case (heatIndex >= 28 && heatIndex <= 32):
+            status = "Warm";
+            break;
+        case (heatIndex >= 33 && heatIndex <= 37):
+            status = "Hot";
+            break;
+        case (heatIndex >= 38 && heatIndex <= 41):
+            status = "Very Hot / Caution";
+            break;
+        case (heatIndex >= 42):
+            status = "Extreme Heat / Danger";
+            break;
+        default:
+            status = "Out of Range";
+    }
+
+
+    window.alert("Heat Index: " + heatIndex.toFixed(1) + "°C\nStatus: " + status);
+}
+</script>
+
+
+</body>
+</html>
